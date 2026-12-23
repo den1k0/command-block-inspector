@@ -7,6 +7,11 @@
 	"authors": [
 		"den1k0_"
 	],
+	"contact": {
+		"homepage": "https://github.com/den1k0/command-block-inspector",
+		"sources": "https://github.com/den1k0/command-block-inspector",
+		"issues": "https://github.com/den1k0/command-block-inspector/issues"
+	},
 	"license": "MIT",
 	"icon": "assets/command_block_inspector/icon.png",
 	"environment": "client",

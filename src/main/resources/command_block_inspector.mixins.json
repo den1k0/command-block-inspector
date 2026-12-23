@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.zoo.commandblockinspector.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockEntitySyncMixin",
+		"BaseCommandBlockSyncMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

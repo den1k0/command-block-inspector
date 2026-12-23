@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a crash, visual glitch, or unexpected behavior in Command Block Inspector & IDE.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      options:
+        - "26.4 / 26.4.1"
+        - "26.3"
+        - "26.2"
+        - "26.1.2"
+        - "1.21.11"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod Version & Fabric API Version
+      placeholder: "e.g. 1.0.0+26.4, Fabric API 0.169.4+26.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Singleplayer
+        - Multiplayer (mod on client only)
+        - Multiplayer (mod on client & server)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Place a command block chain...
+        2. Open the IDE / look at the block...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report / Logs / Screenshots
+      description: Paste relevant crash logs or drag-and-drop screenshots here.

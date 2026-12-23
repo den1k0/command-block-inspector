@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest a new feature, 3D preview, or IDE improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Inspector HUD
+        - Command Block IDE
+        - Structure Block UI
+        - 3D Previews & Chain Status
+        - Datapack / .mcfunction Integration
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature Description
+      description: Explain what you would like to see and how it helps your workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Examples / Screenshots (Optional)
+      description: Any reference images, commands, or mockups.

@@ -1,0 +1,27 @@
+# Gradle & Build outputs
+.gradle/
+.toolchain/
+build/
+out/
+releases/
+ports/*/.gradle/
+ports/*/.toolchain/
+ports/*/build/
+ports/*/run/
+
+# Minecraft runtime
+run/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db

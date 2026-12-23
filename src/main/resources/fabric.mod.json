@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "command_block_inspector",
+	"version": "${version}",
+	"name": "Command Block Inspector & IDE",
+	"description": "Inspect command blocks, structure blocks, jigsaw blocks & command minecarts on the HUD, and edit chains or structures in a modern translucent IDE UI with 3D previews and datapack tools.",
+	"authors": [
+		"den1k0_"
+	],
+	"license": "MIT",
+	"icon": "assets/command_block_inspector/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.zoo.commandblockinspector.CommandBlockInspector"
+		],
+		"client": [
+			"com.zoo.commandblockinspector.client.CommandBlockInspectorClient"
+		],
+		"modmenu": [
+			"com.zoo.commandblockinspector.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"command_block_inspector.mixins.json",
+		{
+			"config": "command_block_inspector.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

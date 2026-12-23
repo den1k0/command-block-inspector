@@ -391,7 +391,7 @@ public final class ChainStatusOverlay {
 		Vec3 tr = center.add(right).add(up);
 		Vec3 br = center.add(right).subtract(up);
 		Vec3 bl = center.subtract(right).subtract(up);
-		Gizmos.rect(tl, tr, br, bl, GizmoStyle.fill(COLOR_BADGE_BG)).setAlwaysOnTop();
+		Gizmos.rect(tl, bl, br, tr, GizmoStyle.fill(COLOR_BADGE_BG)).setAlwaysOnTop();
 
 		int fgColor = (0xFE << 24) | rgb;
 		float borderWidth = isSyntax ? (3.0F + syntaxPulse * 0.6F) : 3.2F;
@@ -422,7 +422,7 @@ public final class ChainStatusOverlay {
 		Vec3 tr = center.add(right).add(up);
 		Vec3 br = center.add(right).subtract(up);
 		Vec3 bl = center.subtract(right).subtract(up);
-		Gizmos.rect(tl, tr, br, bl, GizmoStyle.fill(COLOR_BADGE_BG)).setAlwaysOnTop();
+		Gizmos.rect(tl, bl, br, tr, GizmoStyle.fill(COLOR_BADGE_BG)).setAlwaysOnTop();
 
 		int fgAlpha = Math.max(12, Math.min(0xFE, Math.round(0xFE * fade)));
 		int fgColor = (fgAlpha << 24) | rgb;

@@ -52,7 +52,7 @@ public final class McFunctionEditorScreen extends Screen {
 
 	@Override
 	protected void init() {
-		panelWidth = Math.min(680, this.width - 20);
+		panelWidth = Math.min(this.width - 20, Math.max(680, Math.round(this.width * 0.84F)));
 		panelHeight = Math.max(180, this.height - 16);
 		panelX = (this.width - panelWidth) / 2;
 		panelY = (this.height - panelHeight) / 2;

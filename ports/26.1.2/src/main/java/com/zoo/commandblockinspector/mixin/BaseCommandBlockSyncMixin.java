@@ -10,15 +10,20 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Broadcasts a block-entity update whenever {@link BaseCommandBlock#performCommand} changes
- * {@code successCount} or {@code lastOutput}, so the client HUD and 3D chain status indicators
- * always show the live {@code SuccessCount} instead of a stale value.
+ * {@code successCount} or {@code lastOutput}, and preserves {@code successCount} when
+ * {@link BaseCommandBlock#setCommand} is called with the identical command string (such as when
+ * toggling {@code auto} during the IDE's one-shot Run).
  */
 @Mixin(BaseCommandBlock.class)
 public abstract class BaseCommandBlockSyncMixin {
+	@Shadow
+	private String command;
+
 	@Shadow
 	private int successCount;
 
@@ -33,6 +38,25 @@ public abstract class BaseCommandBlockSyncMixin {
 
 	@Unique
 	private Component commandblockinspector$prevLastOutput;
+
+	@Unique
+	private boolean commandblockinspector$sameCommand;
+
+	@Unique
+	private int commandblockinspector$preservedSuccess;
+
+	@Inject(method = "setCommand", at = @At("HEAD"))
+	private void commandblockinspector$beforeSetCommand(String newCommand, CallbackInfo ci) {
+		this.commandblockinspector$sameCommand = Objects.equals(this.command, newCommand);
+		this.commandblockinspector$preservedSuccess = this.successCount;
+	}
+
+	@Inject(method = "setCommand", at = @At("TAIL"))
+	private void commandblockinspector$afterSetCommand(String newCommand, CallbackInfo ci) {
+		if (this.commandblockinspector$sameCommand) {
+			this.successCount = this.commandblockinspector$preservedSuccess;
+		}
+	}
 
 	@Inject(method = "performCommand", at = @At("HEAD"))
 	private void commandblockinspector$captureBefore(ServerLevel level, CallbackInfoReturnable<Boolean> cir) {
